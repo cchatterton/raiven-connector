@@ -40,6 +40,7 @@ $count = count($requests);
 rai_assert($registry->isProviderConfigured('raiven') && count($requests) === $count, 'model cache avoids duplicate requests');
 $text = wp_ai_client_prompt('Test')->using_model_preference(array('raiven','test-model'))->generate_text();
 rai_assert(!is_wp_error($text) && $text === 'Test reply C:\\path', 'native WordPress text generation');
+rai_assert(!array_key_exists('model', json_decode(end($requests)['args']['body'], true)), 'native generation uses service default despite a discovered model ID');
 rai_assert(end($requests)['args']['redirection'] === 0, 'native requests cannot redirect credentials');
 $mode = 'failure';
 $registry->setProviderRequestAuthentication('raiven', new \WordPress\AiClient\Providers\Http\DTO\ApiKeyRequestAuthentication('rejected-key'));

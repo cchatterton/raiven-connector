@@ -87,6 +87,9 @@ class AS329_RAI_Text_Generation_Model extends AbstractOpenAiCompatibleTextGenera
     protected function createRequest(HttpMethodEnum $method, string $path, array $headers = array(), $data = null): Request {
         $url = as329_rai_endpoint($path);
         if (is_wp_error($url)) { throw new \WordPress\AiClient\Common\Exception\RuntimeException($url->get_error_message()); }
+        // Discovery includes model IDs with no active route. The console uses the
+        // service default; native AI Client generation must do the same.
+        if ($path === 'chat/completions' && is_array($data)) { unset($data['model']); }
         $options = $this->getRequestOptions();
         $options = $options ? clone $options : new RequestOptions();
         $options->setMaxRedirects(0);

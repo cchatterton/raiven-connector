@@ -1,6 +1,6 @@
 {
-  "version": "0.3.2",
-  "body": "## 0.3.2 - 2026-11-23\n\n- Increase generation request timeouts from 60 seconds to 120 seconds for native AI Client and direct connector calls.\n- Keep model discovery at 15 seconds.\n",
+  "version": "0.3.3",
+  "body": "## 0.3.3 - 2026-12-09\n\n- Use the working rAIven service default for native WordPress AI Client generation instead of forwarding a discovered model without an active endpoint.\n",
   "requires": "7.0",
   "requires_php": "7.4"
 }

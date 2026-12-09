@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 - 2026-12-09
+
+- Native WordPress AI Client requests now omit the discovered model ID and use the same working service default as the rAIven console. This avoids advertised models such as gpt-4 that have no active endpoint.
+
 ## 0.3.2 - 2026-11-23
 
 Increased generation requests from a 60-second timeout to 120 seconds for both native WordPress AI Client and direct connector calls. Model discovery remains at 15 seconds.

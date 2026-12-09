@@ -32,7 +32,7 @@ $registry->setProviderRequestAuthentication('raiven',new \WordPress\AiClient\Pro
 $before=$count();
 $text=wp_ai_client_prompt('Native Hello')->using_model_preference(array('raiven','test-model'))->generate_text();
 $row=$wpdb->get_row("SELECT * FROM $table ORDER BY id DESC LIMIT 1");
-log_assert(!is_wp_error($text) && $count()===$before+1 && $row->source==='native-ai-client' && $row->model==='test-model','native generation logged exactly once');
+log_assert(!is_wp_error($text) && $count()===$before+1 && $row->source==='native-ai-client' && $row->model==='' && !str_contains($row->request_body,'"model"'),'native generation uses and logs service default');
 log_assert(!str_contains($row->response_body,'credential-redaction-test'),'native authentication key redacted');
 $mode='http'; as329_rai_direct_chat_completion(array(array('role'=>'user','content'=>'Rate limit')));
 $row=$wpdb->get_row("SELECT * FROM $table ORDER BY id DESC LIMIT 1");

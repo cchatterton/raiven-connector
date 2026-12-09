@@ -3,7 +3,7 @@ Contributors:
 Tags: ai, connector, chat, alphasys
 Requires at least: 7.0
 Tested up to: 7.0
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ Administrators can manage transcripts. Only a session's author can continue it i
 
 Updates are delivered through the WordPress Plugins screen from the public GitHub release at https://github.com/cchatterton/raiven-connector.
 
-Live generation verified with the service default and qwen3.8-flash-next-nvfp4. Some advertised models have no active endpoint. The console always uses the service default, ignoring previously saved model IDs.
+Live generation verified with the service default and qwen3.8-flash-next-nvfp4. Some advertised models have no active endpoint. Both the console and native WordPress AI Client use the service default, ignoring discovered or previously saved model IDs when sending chat requests.
 
 == Installation ==
 
@@ -65,6 +65,10 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 0.3.3 =
+* Use the rAIven service default for native WordPress AI Client generation, avoiding discovered models without an active endpoint.
+
 
 = 0.3.2 =
 * Increased generation requests from a 60-second timeout to 120 seconds for both native AI Client and direct connector calls. Model discovery remains at 15 seconds.
