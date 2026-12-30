@@ -162,8 +162,8 @@ function as329_rai_relay_admin_page() {
     echo '<p><code>' . esc_html(rest_url('as329-rai/v1/relay/chat')) . '</code></p>';
     if ($notice !== '') { echo '<div class="notice notice-info"><p>' . esc_html($notice) . '</p></div>'; }
     if ($issued !== '') {
-        echo '<p><label for="as329-rai-issued-token"><strong>New token — copy now</strong></label></p>';
-        echo '<input id="as329-rai-issued-token" type="text" class="large-text code" readonly value="' . esc_attr($issued) . '" onclick="this.select()">';
+        echo '<p><strong>New token — copy now</strong></p>';
+        echo '<pre id="as329-rai-issued-token" class="code" style="padding:12px;background:#fff;border:1px solid #8c8f94;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all"><code>' . esc_html($issued) . '</code></pre>';
     }
     echo '<h2>Create token</h2><form method="post">';
     wp_nonce_field('as329_rai_relay_manage');

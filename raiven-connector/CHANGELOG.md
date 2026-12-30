@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 - 2026-12-30
+
+- Display newly created relay tokens as selectable text instead of an input field, preventing browser autofill from replacing the one-time value.
+
 ## 0.3.4 - 2026-12-30
 
 - Add a token-authenticated REST chat relay for external clients, with administrator token creation and revocation. Relay requests use the configured server-side rAIven key and appear in the existing exchange logs.

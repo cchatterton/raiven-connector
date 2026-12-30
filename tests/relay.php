@@ -32,6 +32,16 @@ function as329_rai_request($path, $key, $payload, $source) {
     return array('choices' => array(array('message' => array('content' => 'Hello back'))));
 }
 function rest_ensure_response($data) { return $data; }
+function current_user_can($capability) { return $capability === 'manage_options'; }
+function check_admin_referer($action) { return true; }
+function wp_unslash($value) { return $value; }
+function sanitize_key($value) { return (string) $value; }
+function rest_url($path) { return 'https://example.test/wp-json/' . $path; }
+function esc_html($value) { return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); }
+function esc_attr($value) { return esc_html($value); }
+function wp_nonce_field($action) { return ''; }
+function submit_button($label, $type = '', $name = '', $wrap = true) { return ''; }
+function wp_date($format, $timestamp) { return gmdate($format, $timestamp); }
 function check($condition, $message) { if (!$condition) { throw new RuntimeException($message); } }
 
 require dirname(__DIR__) . '/raiven-connector/functions/relay.php';
@@ -68,4 +78,11 @@ check(($response['choices'][0]['message']['content'] ?? '') === 'Hello back', 'R
 check($GLOBALS['relay_upstream']['path'] === 'chat/completions', 'Relay must use only the chat endpoint');
 check($GLOBALS['relay_upstream']['source'] === 'relay', 'Relay source must be logged');
 check($GLOBALS['relay_upstream']['payload']['stream'] === false, 'Relay must not stream');
+$_POST = array('as329_rai_relay_action' => 'create', 'as329_rai_relay_name' => 'Display test');
+ob_start();
+as329_rai_relay_admin_page();
+$admin_html = ob_get_clean();
+check(strpos($admin_html, '<pre id="as329-rai-issued-token"') !== false, 'New token must be displayed as text');
+check(strpos($admin_html, '<input id="as329-rai-issued-token"') === false, 'New token must not use an autofillable input');
+check(preg_match('/rair_[a-f0-9]{16}_[a-f0-9]{64}/', $admin_html) === 1, 'Full token must be visible');
 echo "Relay token and message checks passed.\n";

@@ -3,7 +3,7 @@ Contributors:
 Tags: ai, connector, chat, alphasys
 Requires at least: 7.0
 Tested up to: 7.0
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -68,6 +68,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 0.3.5 =
+* Display newly created relay tokens as selectable text so browser autofill cannot replace them with a verification code.
 
 = 0.3.4 =
 * Add a client-neutral, token-authenticated REST chat relay and administrator token creation and revocation.
