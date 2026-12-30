@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 - 2026-12-30
+
+- Add a token-authenticated REST chat relay for external clients, with administrator token creation and revocation. Relay requests use the configured server-side rAIven key and appear in the existing exchange logs.
+
 ## 0.3.3 - 2026-12-09
 
 - Native WordPress AI Client requests now omit the discovered model ID and use the same working service default as the rAIven console. This avoids advertised models such as gpt-4 that have no active endpoint.

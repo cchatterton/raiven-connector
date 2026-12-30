@@ -1,6 +1,6 @@
 {
-  "version": "0.3.3",
-  "body": "## 0.3.3 - 2026-12-09\n\n- Use the working rAIven service default for native WordPress AI Client generation instead of forwarding a discovered model without an active endpoint.\n",
+  "version": "0.3.4",
+  "body": "## 0.3.4 - 2026-12-30\n\n- Add a token-authenticated REST chat relay for external clients, with administrator token creation and revocation. Relay requests use the configured server-side rAIven key and appear in the existing exchange logs.\n",
   "requires": "7.0",
   "requires_php": "7.4"
 }

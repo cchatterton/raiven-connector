@@ -3,7 +3,7 @@ Contributors:
 Tags: ai, connector, chat, alphasys
 Requires at least: 7.0
 Tested up to: 7.0
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,6 +18,8 @@ The administrator console provides automatic model selection and response settin
 
 Administrators can manage transcripts. Only a session's author can continue it in the console or include it in memory retrieval. Editor and author roles cannot access the session post type.
 
+Administrators can create and revoke client-neutral relay tokens under rAIven > Relay access. Any holder of an active token can POST bounded chat messages to /wp-json/as329-rai/v1/relay/chat without a WordPress login. The token is shown only when created; WordPress stores a hash. The relay uses the site's configured rAIven key, and its prompts and responses appear in the administrator exchange logs for 10 days. Treat relay tokens as credentials and revoke any that are copied outside their intended client.
+
 Updates are delivered through the WordPress Plugins screen from the public GitHub release at https://github.com/cchatterton/raiven-connector.
 
 Live generation verified with the service default and qwen3.8-flash-next-nvfp4. Some advertised models have no active endpoint. Both the console and native WordPress AI Client use the service default, ignoring discovered or previously saved model IDs when sending chat requests.
@@ -29,6 +31,7 @@ Live generation verified with the service default and qwen3.8-flash-next-nvfp4. 
 3. Activate the plugin on WordPress 7.0 or later with PHP 7.4 or later.
 4. Add your rAIven key in Settings > Connectors. RAIVEN_API_KEY may also be supplied as an environment variable or PHP constant.
 5. Open rAIven > Live Chat, send a message; the service selects its default model.
+6. To connect an external client, open rAIven > Relay access, create a named token, copy it once, and send it as an Authorization: Bearer header to the relay endpoint.
 
 == Frequently Asked Questions ==
 
@@ -65,6 +68,9 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 0.3.4 =
+* Add a client-neutral, token-authenticated REST chat relay and administrator token creation and revocation.
 
 = 0.3.3 =
 * Use the rAIven service default for native WordPress AI Client generation, avoiding discovered models without an active endpoint.

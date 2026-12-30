@@ -2,7 +2,7 @@
 
 An AlphaSys AI provider for the native WordPress Connectors and AI Client APIs, with an administrator chat console.
 
-**Version:** 0.3.2
+**Version:** 0.3.4
 **Requirements:** WordPress 7.0+, PHP 7.4+
 **License:** GPL v2 or later
 
@@ -15,6 +15,8 @@ Download **raiven-connector.zip** from [the latest release](https://github.com/c
 1. Add a key in **Settings → Connectors → rAIven**. `RAIVEN_API_KEY` may instead be an environment variable or PHP constant.
 2. Open **rAIven → Live Chat**. Confirm the public HTTPS endpoint, confirm the response limits and save settings if needed.
 3. Send a message. A private session is created only after submitting the first message.
+
+To use the connection from an external client, open **rAIven → Relay access**, create a named token, and copy it when shown. Send bounded, non-streaming chat messages to `https://alphasys.com.au/wp-json/as329-rai/v1/relay/chat` with `Authorization: Bearer <relay token>` and `Content-Type: application/json`. Any holder of an active token can use the endpoint without a WordPress login. Administrators can revoke tokens from the same page. Only token hashes are stored; the site's rAIven key stays on the server. Relay prompts and responses are recorded in the existing 10-day exchange logs.
 
 Credentials use environment variable → constant → native connector option priority. Legacy key options are retained as direct-console fallbacks. Native clients should use the native connector setting or the standard environment variable/constant.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 - 2026-12-30
+
+- Add a token-authenticated REST chat relay for external clients, with administrator token creation and revocation. Relay requests use the configured server-side rAIven key and appear in the existing exchange logs.
+
 ## 0.3.2 - 2026-11-23
 
 Increased generation requests from a 60-second timeout to 120 seconds for both native WordPress AI Client and direct connector calls. Model discovery remains at 15 seconds.
