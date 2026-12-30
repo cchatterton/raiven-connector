@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6 - 2026-12-30
+
+- Log incoming relay API requests, including rejected requests and missing upstream configuration, alongside outgoing rAIven exchanges. Unauthorized request bodies and credentials are not stored.
+
 ## 0.3.5 - 2026-12-30
 
 - Display newly created relay tokens as selectable text instead of an input field, preventing browser autofill from replacing the one-time value.

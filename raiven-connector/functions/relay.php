@@ -57,6 +57,9 @@ function as329_rai_relay_register_route() {
 function as329_rai_relay_permission($request) {
     $id = as329_rai_relay_authorized_token($request);
     if ($id === '') {
+        // Record the rejection without storing an untrusted body or credential.
+        $entry = as329_rai_exchange_start('relay inbound', 'POST', rest_url('as329-rai/v1/relay/chat'), array('client' => 'unauthorized'));
+        as329_rai_exchange_finish($entry, 401, array('code' => 'raiven_relay_unauthorized'), 'An active relay token is required.');
         return new WP_Error('raiven_relay_unauthorized', 'An active relay token is required.', array('status' => 401));
     }
     return true;
@@ -104,6 +107,34 @@ function as329_rai_relay_validate_messages($messages) {
 }
 
 function as329_rai_relay_chat($request) {
+    $id = as329_rai_relay_authorized_token($request);
+    $body = $request->get_body();
+    $data = strlen($body) <= 6 * MB_IN_BYTES ? $request->get_json_params() : null;
+    $tokens = as329_rai_relay_tokens();
+    $payload = array(
+        'client' => $tokens[$id]['name'] ?? 'API client',
+        'body_bytes' => strlen($body),
+        'request' => is_array($data) ? $data : '(Invalid or oversized JSON)',
+    );
+    $authorization = $request->get_header('authorization');
+    $secret = is_string($authorization) && strpos($authorization, 'Bearer ') === 0 ? substr($authorization, 7) : '';
+    $entry = as329_rai_exchange_start('relay inbound', 'POST', rest_url('as329-rai/v1/relay/chat'), $payload, array($secret));
+    try {
+        $result = as329_rai_relay_chat_process($request);
+        if (is_wp_error($result)) {
+            $status = (int) (($result->get_error_data() ?: array())['status'] ?? 500);
+            as329_rai_exchange_finish($entry, $status, array('code' => $result->get_error_code()), $result->get_error_message());
+        } else {
+            as329_rai_exchange_finish($entry, 200, is_object($result) && method_exists($result, 'get_data') ? $result->get_data() : $result);
+        }
+        return $result;
+    } catch (Throwable $exception) {
+        as329_rai_exchange_finish($entry, 500, array('code' => 'raiven_relay_exception'), 'Relay request failed.');
+        throw $exception;
+    }
+}
+
+function as329_rai_relay_chat_process($request) {
     if (strlen($request->get_body()) > 6 * MB_IN_BYTES) {
         return new WP_Error('raiven_relay_size', 'Request exceeds 6 MB.', array('status' => 413));
     }
